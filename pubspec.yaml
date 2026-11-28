@@ -1,0 +1,46 @@
+name: takraball
+description: TakraBall - arcade sepak takraw 1v1 (offline).
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flame: ^1.18.0
+  flame_audio: ^2.10.0
+  flutter_riverpod: ^2.5.1
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/config/
+    - assets/audio/
+    - assets/audio/sfx/
+    - assets/images/takraball/ball/
+    - assets/images/takraball/vfx/
+    - assets/images/takraball/ui/
+    - assets/images/takraball/court/
+    - assets/images/takraball/court/day/
+    - assets/images/takraball/court/dusk/
+    - assets/images/takraball/court/night/
+    - assets/images/takraball/characters/
+    - assets/images/takraball/characters/raka/
+    - assets/images/takraball/characters/aiman/
+    - assets/images/takraball/characters/niran/
+    - assets/images/takraball/characters/minh/
+    - assets/images/takraball/characters/tala/
+    - assets/images/takraball/characters/jiawei/
+    - assets/images/takraball/characters/haziq/
+    - assets/images/takraball/characters/sreynich/
+    - assets/images/takraball/characters/kham/
+    - assets/images/takraball/characters/thiri/
+    - assets/images/takraball/characters/lita/

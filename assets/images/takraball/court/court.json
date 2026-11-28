@@ -1,0 +1,71 @@
+{
+  "native": [
+    450,
+    200
+  ],
+  "logical": [
+    900,
+    400
+  ],
+  "scale": 2,
+  "floorLineArtY": 172,
+  "floorLineLogicalY": 344,
+  "netX_art": 225,
+  "netX_logical": 450,
+  "netHeightArt": 36,
+  "netHeightLogical": 72,
+  "variants": {
+    "day": {
+      "back": "day/back.png",
+      "crowd": [
+        "day/crowd_f0.png",
+        "day/crowd_f1.png"
+      ],
+      "floor": "day/floor.png",
+      "flat": "day/flat.png"
+    },
+    "dusk": {
+      "back": "dusk/back.png",
+      "crowd": [
+        "dusk/crowd_f0.png",
+        "dusk/crowd_f1.png"
+      ],
+      "floor": "dusk/floor.png",
+      "flat": "dusk/flat.png"
+    },
+    "night": {
+      "back": "night/back.png",
+      "crowd": [
+        "night/crowd_f0.png",
+        "night/crowd_f1.png"
+      ],
+      "floor": "night/floor.png",
+      "flat": "night/flat.png"
+    }
+  },
+  "layerOrder": [
+    "back",
+    "crowd (2f, toggle every ~500 ms)",
+    "floor",
+    "net",
+    "characters",
+    "ball",
+    "vfx",
+    "hud"
+  ],
+  "note": "Cosmetic only - never affects hitboxes (PRD 6.1). Variants are palette swaps for Special Stadium events (symmetric, no gameplay modifiers).",
+  "net": {
+    "file": "net_sway_4f.png",
+    "frame": [
+      10,
+      44
+    ],
+    "frames": 4,
+    "stepMs": 250,
+    "pivot": [
+      5,
+      43
+    ],
+    "note": "side-view net 1.45 m tall; collision is a separate rect at x=9 m"
+  }
+}

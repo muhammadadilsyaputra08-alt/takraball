@@ -1,0 +1,101 @@
+{
+  "contact_flash": {
+    "file": "contact_flash_5f.png",
+    "frame": [
+      32,
+      32
+    ],
+    "frames": 5,
+    "stepMs": 40,
+    "loop": false,
+    "note": "ball contact feedback; spawn at ballContact event"
+  },
+  "good_accent": {
+    "file": "good_accent_5f.png",
+    "frame": [
+      40,
+      40
+    ],
+    "frames": 5,
+    "stepMs": 50,
+    "loop": false,
+    "note": "Counter Good"
+  },
+  "perfect_accent": {
+    "file": "perfect_accent_6f.png",
+    "frame": [
+      48,
+      48
+    ],
+    "frames": 6,
+    "stepMs": 55,
+    "loop": false,
+    "note": "Counter Perfect; gold + stars distinguishes it from Good"
+  },
+  "ultimate_telegraph": {
+    "file": "ultimate_telegraph_8f.png",
+    "frame": [
+      64,
+      64
+    ],
+    "frames": 8,
+    "stepMs": 80,
+    "loop": true,
+    "note": "white aura loop; tint with character auraColor via colour filter; keep behind ball layer"
+  },
+  "ultimate_impact": {
+    "file": "ultimate_impact_7f.png",
+    "frame": [
+      64,
+      64
+    ],
+    "frames": 7,
+    "stepMs": 50,
+    "loop": false,
+    "note": "ultimate contact; ring only, never covers ball centre"
+  },
+  "landing_dust": {
+    "file": "landing_dust_6f.png",
+    "frame": [
+      32,
+      16
+    ],
+    "frames": 6,
+    "stepMs": 55,
+    "loop": false,
+    "note": "jump landing"
+  },
+  "point_effect": {
+    "file": "point_effect_8f.png",
+    "frame": [
+      64,
+      64
+    ],
+    "frames": 8,
+    "stepMs": 60,
+    "loop": false,
+    "note": "legal point marker"
+  },
+  "energy_full": {
+    "file": "energy_full_8f.png",
+    "frame": [
+      32,
+      32
+    ],
+    "frames": 8,
+    "stepMs": 70,
+    "loop": true,
+    "note": "Ultimate ready"
+  },
+  "counter_ring": {
+    "file": "counter_ring_12f.png",
+    "frame": [
+      48,
+      48
+    ],
+    "frames": 12,
+    "stepMs": "dynamic",
+    "loop": false,
+    "note": "timing prompt; frame duration = counterWindowMs / 12. blue band = Good, gold band = Perfect"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "icons": {
+    "file": "ui_icons.png",
+    "cell": [
+      16,
+      16
+    ],
+    "order": [
+      "power",
+      "speed",
+      "jump",
+      "control",
+      "skill",
+      "coin",
+      "token",
+      "lock",
+      "check"
+    ]
+  },
+  "energySegments": {
+    "file": "ui_energy_segments.png",
+    "cell": [
+      6,
+      6
+    ],
+    "order": [
+      "empty",
+      "filled",
+      "full"
+    ]
+  },
+  "ultButton": {
+    "file": "ui_ult_button.png",
+    "cell": [
+      48,
+      48
+    ],
+    "order": [
+      "disabled",
+      "charging",
+      "ready",
+      "pressed"
+    ]
+  },
+  "counterButton": {
+    "file": "ui_counter_button.png",
+    "cell": [
+      40,
+      40
+    ],
+    "order": [
+      "idle",
+      "prompt",
+      "pressed"
+    ]
+  },
+  "touchPips": {
+    "file": "ui_touch_pips.png",
+    "cell": [
+      8,
+      8
+    ],
+    "order": [
+      "empty",
+      "filled",
+      "danger(3rd touch)"
+    ]
+  },
+  "pauseButton": {
+    "file": "ui_pause_button.png",
+    "cell": [
+      24,
+      24
+    ],
+    "order": [
+      "normal",
+      "pressed"
+    ]
+  },
+  "serveArrow": {
+    "file": "ui_serve_arrow.png",
+    "cell": [
+      14,
+      18
+    ],
+    "frames": 3,
+    "stepMs": 180
+  },
+  "nineSlice": {
+    "panel": {
+      "file": "ui_panel_9slice.png",
+      "inset": 5
+    },
+    "primary": {
+      "file": "ui_button_primary_9slice.png",
+      "cell": [
+        48,
+        24
+      ],
+      "inset": 4,
+      "order": [
+        "normal",
+        "pressed",
+        "disabled"
+      ]
+    },
+    "secondary": {
+      "file": "ui_button_secondary_9slice.png",
+      "cell": [
+        48,
+        24
+      ],
+      "inset": 4,
+      "order": [
+        "normal",
+        "pressed",
+        "disabled"
+      ]
+    }
+  },
+  "plates": {
+    "score": "ui_hud_score_plate.png",
+    "timer": "ui_hud_timer_plate.png",
+    "energyFrame": "ui_energy_frame.png"
+  },
+  "note": "No text is baked into any UI sprite; render labels with Flutter text for localisation (PRD 21)."
+}

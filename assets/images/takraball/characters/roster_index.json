@@ -1,0 +1,135 @@
+{
+  "version": "1.0",
+  "frameSize": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    58
+  ],
+  "artScale": 2,
+  "characters": [
+    {
+      "id": "raka",
+      "name": "Raka",
+      "country": "Indonesia",
+      "code": "ID",
+      "archetype": "Balanced All-round",
+      "ultimate": "Garuda Dive",
+      "counter": "Garuda Rebound",
+      "atlas": "characters/raka/raka_atlas.json",
+      "auraColor": "#FF4B4B"
+    },
+    {
+      "id": "aiman",
+      "name": "Aiman",
+      "country": "Malaysia",
+      "code": "MY",
+      "archetype": "Technical Speed",
+      "ultimate": "Kilat Sepak",
+      "counter": "Pantulan Petir",
+      "atlas": "characters/aiman/aiman_atlas.json",
+      "auraColor": "#2AF5D0"
+    },
+    {
+      "id": "niran",
+      "name": "Niran",
+      "country": "Thailand",
+      "code": "TH",
+      "archetype": "Aerial Power",
+      "ultimate": "Hanuman Sky Kick",
+      "counter": "Hanuman Turn",
+      "atlas": "characters/niran/niran_atlas.json",
+      "auraColor": "#FFD54A"
+    },
+    {
+      "id": "minh",
+      "name": "Minh",
+      "country": "Vietnam",
+      "code": "VN",
+      "archetype": "Precision Control",
+      "ultimate": "Sao Mai Curve",
+      "counter": "Lotus Return",
+      "atlas": "characters/minh/minh_atlas.json",
+      "auraColor": "#FF6B5B"
+    },
+    {
+      "id": "tala",
+      "name": "Tala",
+      "country": "Philippines",
+      "code": "PH",
+      "archetype": "Agile Trickster",
+      "ultimate": "Sinag Spiral",
+      "counter": "Alon Reversal",
+      "atlas": "characters/tala/tala_atlas.json",
+      "auraColor": "#4FC3FF"
+    },
+    {
+      "id": "jiawei",
+      "name": "Jia Wei",
+      "country": "Singapore",
+      "code": "SG",
+      "archetype": "Tactical Control",
+      "ultimate": "Meridian Switch",
+      "counter": "Precision Return",
+      "atlas": "characters/jiawei/jiawei_atlas.json",
+      "auraColor": "#FF5C6A"
+    },
+    {
+      "id": "haziq",
+      "name": "Haziq",
+      "country": "Brunei Darussalam",
+      "code": "BN",
+      "archetype": "Defensive Counter",
+      "ultimate": "Perisai Ombak",
+      "counter": "Ombak Balik",
+      "atlas": "characters/haziq/haziq_atlas.json",
+      "auraColor": "#3CDDA0"
+    },
+    {
+      "id": "sreynich",
+      "name": "Sreynich",
+      "country": "Cambodia",
+      "code": "KH",
+      "archetype": "Rhythm & Placement",
+      "ultimate": "Apsara Orbit",
+      "counter": "Kbach Deflect",
+      "atlas": "characters/sreynich/sreynich_atlas.json",
+      "auraColor": "#C58BFF"
+    },
+    {
+      "id": "kham",
+      "name": "Kham",
+      "country": "Laos",
+      "code": "LA",
+      "archetype": "Balanced Defensive",
+      "ultimate": "Naga Flow",
+      "counter": "Mekong Return",
+      "atlas": "characters/kham/kham_atlas.json",
+      "auraColor": "#6AA0FF"
+    },
+    {
+      "id": "thiri",
+      "name": "Thiri",
+      "country": "Myanmar",
+      "code": "MM",
+      "archetype": "Jump & Technical",
+      "ultimate": "Thazin Comet",
+      "counter": "Comet Guard",
+      "atlas": "characters/thiri/thiri_atlas.json",
+      "auraColor": "#FF8A5C"
+    },
+    {
+      "id": "lita",
+      "name": "Lita",
+      "country": "Timor-Leste",
+      "code": "TL",
+      "archetype": "Explosive Speed",
+      "ultimate": "Loriku Flight",
+      "counter": "Asa Dalan",
+      "atlas": "characters/lita/lita_atlas.json",
+      "auraColor": "#FFC83A"
+    }
+  ]
+}

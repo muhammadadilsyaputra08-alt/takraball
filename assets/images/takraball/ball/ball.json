@@ -1,0 +1,29 @@
+{
+  "spin": {
+    "file": "ball_spin_8f.png",
+    "frame": [
+      10,
+      10
+    ],
+    "frames": 8,
+    "stepMs": 50,
+    "loop": true,
+    "note": "Playback speed may scale with ball speed; rotation is cosmetic (physics fixedRotation=true)"
+  },
+  "shadows": {
+    "file": "ball_shadows_3.png",
+    "frame": [
+      12,
+      5
+    ],
+    "note": "pick by ball height: 0=low, 1=mid, 2=high; centre on floor line"
+  },
+  "trailDots": {
+    "file": "ball_trail_dots_4.png",
+    "frame": [
+      12,
+      12
+    ],
+    "note": "spawn one dot per fixed tick along the path, advance index each tick"
+  }
+}

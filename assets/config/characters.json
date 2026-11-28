@@ -1,0 +1,320 @@
+{
+ "version": 1,
+ "order": [
+  "power",
+  "speed",
+  "jump",
+  "control",
+  "skill"
+ ],
+ "characters": [
+  {
+   "id": "raka",
+   "name": "Raka",
+   "country": "Indonesia",
+   "code": "ID",
+   "archetype": "Balanced All-round",
+   "ultimate": "Garuda Dive",
+   "counter": "Garuda Rebound",
+   "auraColor": "#FF4B4B",
+   "ultimateStyle": "dive",
+   "base": [
+    90,
+    90,
+    90,
+    90,
+    90
+   ],
+   "cap": [
+    105,
+    105,
+    105,
+    105,
+    105
+   ],
+   "price": 0,
+   "tier": 0,
+   "unlock": "starter"
+  },
+  {
+   "id": "aiman",
+   "name": "Aiman",
+   "country": "Malaysia",
+   "code": "MY",
+   "archetype": "Technical Speed",
+   "ultimate": "Kilat Sepak",
+   "counter": "Pantulan Petir",
+   "auraColor": "#2AF5D0",
+   "ultimateStyle": "rush",
+   "base": [
+    84,
+    100,
+    91,
+    96,
+    90
+   ],
+   "cap": [
+    96,
+    122,
+    108,
+    116,
+    105
+   ],
+   "price": 0,
+   "tier": 0,
+   "unlock": "starter"
+  },
+  {
+   "id": "niran",
+   "name": "Niran",
+   "country": "Thailand",
+   "code": "TH",
+   "archetype": "Aerial Power",
+   "ultimate": "Hanuman Sky Kick",
+   "counter": "Hanuman Turn",
+   "auraColor": "#FFD54A",
+   "ultimateStyle": "split",
+   "base": [
+    98,
+    88,
+    101,
+    86,
+    91
+   ],
+   "cap": [
+    122,
+    101,
+    124,
+    100,
+    108
+   ],
+   "price": 900,
+   "tier": 0.1,
+   "unlock": "mission"
+  },
+  {
+   "id": "minh",
+   "name": "Minh",
+   "country": "Vietnam",
+   "code": "VN",
+   "archetype": "Precision Control",
+   "ultimate": "Sao Mai Curve",
+   "counter": "Lotus Return",
+   "auraColor": "#FF6B5B",
+   "ultimateStyle": "precision",
+   "base": [
+    85,
+    94,
+    88,
+    105,
+    96
+   ],
+   "cap": [
+    101,
+    110,
+    103,
+    128,
+    115
+   ],
+   "price": 900,
+   "tier": 0.1,
+   "unlock": "shop"
+  },
+  {
+   "id": "tala",
+   "name": "Tala",
+   "country": "Philippines",
+   "code": "PH",
+   "archetype": "Agile Trickster",
+   "ultimate": "Sinag Spiral",
+   "counter": "Alon Reversal",
+   "auraColor": "#4FC3FF",
+   "ultimateStyle": "spin",
+   "base": [
+    86,
+    103,
+    94,
+    99,
+    94
+   ],
+   "cap": [
+    102,
+    126,
+    112,
+    116,
+    112
+   ],
+   "price": 1000,
+   "tier": 0.1,
+   "unlock": "shop"
+  },
+  {
+   "id": "jiawei",
+   "name": "Jia Wei",
+   "country": "Singapore",
+   "code": "SG",
+   "archetype": "Tactical Control",
+   "ultimate": "Meridian Switch",
+   "counter": "Precision Return",
+   "auraColor": "#FF5C6A",
+   "ultimateStyle": "precision",
+   "base": [
+    88,
+    93,
+    87,
+    105,
+    100
+   ],
+   "cap": [
+    104,
+    110,
+    101,
+    128,
+    120
+   ],
+   "price": 1000,
+   "tier": 0.15,
+   "unlock": "shop"
+  },
+  {
+   "id": "haziq",
+   "name": "Haziq",
+   "country": "Brunei Darussalam",
+   "code": "BN",
+   "archetype": "Defensive Counter",
+   "ultimate": "Perisai Ombak",
+   "counter": "Ombak Balik",
+   "auraColor": "#3CDDA0",
+   "ultimateStyle": "sweep",
+   "base": [
+    92,
+    86,
+    95,
+    101,
+    98
+   ],
+   "cap": [
+    111,
+    101,
+    112,
+    122,
+    118
+   ],
+   "price": 1100,
+   "tier": 0.15,
+   "unlock": "shop"
+  },
+  {
+   "id": "sreynich",
+   "name": "Sreynich",
+   "country": "Cambodia",
+   "code": "KH",
+   "archetype": "Rhythm & Placement",
+   "ultimate": "Apsara Orbit",
+   "counter": "Kbach Deflect",
+   "auraColor": "#C58BFF",
+   "ultimateStyle": "spin",
+   "base": [
+    87,
+    96,
+    92,
+    103,
+    94
+   ],
+   "cap": [
+    103,
+    114,
+    108,
+    125,
+    111
+   ],
+   "price": 1100,
+   "tier": 0.15,
+   "unlock": "shop"
+  },
+  {
+   "id": "kham",
+   "name": "Kham",
+   "country": "Laos",
+   "code": "LA",
+   "archetype": "Balanced Defensive",
+   "ultimate": "Naga Flow",
+   "counter": "Mekong Return",
+   "auraColor": "#6AA0FF",
+   "ultimateStyle": "sweep",
+   "base": [
+    91,
+    89,
+    96,
+    100,
+    94
+   ],
+   "cap": [
+    108,
+    105,
+    114,
+    121,
+    111
+   ],
+   "price": 1200,
+   "tier": 0.2,
+   "unlock": "shop"
+  },
+  {
+   "id": "thiri",
+   "name": "Thiri",
+   "country": "Myanmar",
+   "code": "MM",
+   "archetype": "Jump & Technical",
+   "ultimate": "Thazin Comet",
+   "counter": "Comet Guard",
+   "auraColor": "#FF8A5C",
+   "ultimateStyle": "comet",
+   "base": [
+    88,
+    96,
+    102,
+    98,
+    96
+   ],
+   "cap": [
+    104,
+    114,
+    126,
+    116,
+    115
+   ],
+   "price": 1200,
+   "tier": 0.2,
+   "unlock": "shop"
+  },
+  {
+   "id": "lita",
+   "name": "Lita",
+   "country": "Timor-Leste",
+   "code": "TL",
+   "archetype": "Explosive Speed",
+   "ultimate": "Loriku Flight",
+   "counter": "Asa Dalan",
+   "auraColor": "#FFC83A",
+   "ultimateStyle": "rush",
+   "base": [
+    89,
+    104,
+    96,
+    91,
+    95
+   ],
+   "cap": [
+    106,
+    128,
+    115,
+    108,
+    114
+   ],
+   "price": 1400,
+   "tier": 0.25,
+   "unlock": "shop"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+  "note": "Gameplay hitboxes are NOT derived from sprites. Metres, origin = feet pivot, x forward (mirror for left-facing), y up. Baseline values from PRD 12.5; tune in playtest.",
+  "body": {
+    "shape": "capsule",
+    "width": 0.55,
+    "height": 1.55
+  },
+  "sensors": {
+    "foot": {
+      "offset": [
+        0.28,
+        0.12
+      ],
+      "radius": 0.16
+    },
+    "knee": {
+      "offset": [
+        0.18,
+        0.55
+      ],
+      "radius": 0.14
+    },
+    "chest": {
+      "offset": [
+        0.05,
+        1.0
+      ],
+      "radius": 0.2
+    },
+    "shoulder": {
+      "offset": [
+        0.02,
+        1.25
+      ],
+      "radius": 0.14
+    },
+    "head": {
+      "offset": [
+        0.06,
+        1.42
+      ],
+      "radius": 0.14
+    }
+  },
+  "handArmFaultSensors": {
+    "forearmFront": {
+      "offset": [
+        0.2,
+        1.05
+      ],
+      "radius": 0.1
+    },
+    "forearmBack": {
+      "offset": [
+        -0.1,
+        1.05
+      ],
+      "radius": 0.1
+    }
+  },
+  "ballVisual": {
+    "diameterArtPx": 8,
+    "diameterLogicalPx": 16,
+    "physicsRadiusM": 0.11,
+    "note": "Visual ball is ~1.45x the physics diameter for phone readability; physics radius stays 0.11 m."
+  }
+}

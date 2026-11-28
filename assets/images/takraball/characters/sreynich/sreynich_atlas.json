@@ -1,0 +1,1137 @@
+{
+  "id": "sreynich",
+  "name": "Sreynich",
+  "country": "Cambodia",
+  "archetype": "Rhythm & Placement",
+  "ultimate": "Apsara Orbit",
+  "counter": "Kbach Deflect",
+  "sheet": "sreynich_sheet.png",
+  "sheetSize": [
+    640,
+    960
+  ],
+  "frameSize": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    58
+  ],
+  "anchor": [
+    0.5,
+    0.90625
+  ],
+  "artScale": 2,
+  "facing": "right",
+  "animationOrder": [
+    "idle",
+    "run",
+    "jump",
+    "kick_low",
+    "kick_high",
+    "header",
+    "receive",
+    "ultimate",
+    "counter_good",
+    "counter_perfect",
+    "stagger",
+    "point_won",
+    "point_lost",
+    "win",
+    "lose"
+  ],
+  "ultimateStyle": "spin",
+  "auraColor": "#C58BFF",
+  "palette": [
+    "#692120",
+    "#A9683F",
+    "#D19565",
+    "#120A0F",
+    "#1D1217",
+    "#2E2023",
+    "#3B1568",
+    "#6A2FA8",
+    "#C255D0",
+    "#8F3D1A",
+    "#E7B93B",
+    "#220C3F",
+    "#3E1B66",
+    "#793483",
+    "#91889B",
+    "#F0E6FA"
+  ],
+  "outline": "#16122B",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "loop": true,
+      "durationsMs": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "totalMs": 1800,
+      "events": {
+        "0": [
+          "animationStarted"
+        ],
+        "5": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          0,
+          64,
+          64
+        ],
+        [
+          64,
+          0,
+          64,
+          64
+        ],
+        [
+          128,
+          0,
+          64,
+          64
+        ],
+        [
+          192,
+          0,
+          64,
+          64
+        ],
+        [
+          256,
+          0,
+          64,
+          64
+        ],
+        [
+          320,
+          0,
+          64,
+          64
+        ]
+      ]
+    },
+    "run": {
+      "row": 1,
+      "frames": 8,
+      "loop": true,
+      "durationsMs": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56
+      ],
+      "totalMs": 448,
+      "events": {
+        "0": [
+          "animationStarted"
+        ],
+        "7": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          64,
+          64,
+          64
+        ],
+        [
+          64,
+          64,
+          64,
+          64
+        ],
+        [
+          128,
+          64,
+          64,
+          64
+        ],
+        [
+          192,
+          64,
+          64,
+          64
+        ],
+        [
+          256,
+          64,
+          64,
+          64
+        ],
+        [
+          320,
+          64,
+          64,
+          64
+        ],
+        [
+          384,
+          64,
+          64,
+          64
+        ],
+        [
+          448,
+          64,
+          64,
+          64
+        ]
+      ]
+    },
+    "jump": {
+      "row": 2,
+      "frames": 6,
+      "loop": false,
+      "durationsMs": [
+        90,
+        100,
+        100,
+        120,
+        100,
+        130
+      ],
+      "totalMs": 640,
+      "events": {
+        "1": [
+          "anticipationEnded"
+        ],
+        "5": [
+          "recoveryStarted",
+          "animationFinished"
+        ],
+        "0": [
+          "animationStarted"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          128,
+          64,
+          64
+        ],
+        [
+          64,
+          128,
+          64,
+          64
+        ],
+        [
+          128,
+          128,
+          64,
+          64
+        ],
+        [
+          192,
+          128,
+          64,
+          64
+        ],
+        [
+          256,
+          128,
+          64,
+          64
+        ],
+        [
+          320,
+          128,
+          64,
+          64
+        ]
+      ]
+    },
+    "kick_low": {
+      "row": 3,
+      "frames": 6,
+      "loop": false,
+      "durationsMs": [
+        80,
+        90,
+        60,
+        110,
+        100,
+        120
+      ],
+      "totalMs": 560,
+      "events": {
+        "1": [
+          "anticipationEnded",
+          "contactWindowStarted"
+        ],
+        "2": [
+          "ballContact"
+        ],
+        "3": [
+          "followThroughStarted"
+        ],
+        "4": [
+          "recoveryStarted"
+        ],
+        "0": [
+          "animationStarted"
+        ],
+        "5": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          192,
+          64,
+          64
+        ],
+        [
+          64,
+          192,
+          64,
+          64
+        ],
+        [
+          128,
+          192,
+          64,
+          64
+        ],
+        [
+          192,
+          192,
+          64,
+          64
+        ],
+        [
+          256,
+          192,
+          64,
+          64
+        ],
+        [
+          320,
+          192,
+          64,
+          64
+        ]
+      ],
+      "contact": {
+        "frame": 2,
+        "part": "foot",
+        "offsetM": [
+          0.792,
+          0.523
+        ],
+        "note": "offset from pivot in metres (x forward, y up); gameplay hitbox is authoritative, this is only an authoring reference"
+      }
+    },
+    "kick_high": {
+      "row": 4,
+      "frames": 7,
+      "loop": false,
+      "durationsMs": [
+        90,
+        80,
+        60,
+        100,
+        120,
+        110,
+        90
+      ],
+      "totalMs": 650,
+      "events": {
+        "1": [
+          "anticipationEnded",
+          "contactWindowStarted"
+        ],
+        "2": [
+          "ballContact"
+        ],
+        "3": [
+          "followThroughStarted"
+        ],
+        "4": [
+          "recoveryStarted"
+        ],
+        "0": [
+          "animationStarted"
+        ],
+        "6": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          256,
+          64,
+          64
+        ],
+        [
+          64,
+          256,
+          64,
+          64
+        ],
+        [
+          128,
+          256,
+          64,
+          64
+        ],
+        [
+          192,
+          256,
+          64,
+          64
+        ],
+        [
+          256,
+          256,
+          64,
+          64
+        ],
+        [
+          320,
+          256,
+          64,
+          64
+        ],
+        [
+          384,
+          256,
+          64,
+          64
+        ]
+      ],
+      "contact": {
+        "frame": 2,
+        "part": "foot",
+        "offsetM": [
+          0.68,
+          1.297
+        ],
+        "note": "offset from pivot in metres (x forward, y up); gameplay hitbox is authoritative, this is only an authoring reference"
+      }
+    },
+    "header": {
+      "row": 5,
+      "frames": 5,
+      "loop": false,
+      "durationsMs": [
+        90,
+        80,
+        60,
+        90,
+        140
+      ],
+      "totalMs": 460,
+      "events": {
+        "1": [
+          "anticipationEnded",
+          "contactWindowStarted"
+        ],
+        "2": [
+          "ballContact"
+        ],
+        "3": [
+          "followThroughStarted"
+        ],
+        "4": [
+          "recoveryStarted",
+          "animationFinished"
+        ],
+        "0": [
+          "animationStarted"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          320,
+          64,
+          64
+        ],
+        [
+          64,
+          320,
+          64,
+          64
+        ],
+        [
+          128,
+          320,
+          64,
+          64
+        ],
+        [
+          192,
+          320,
+          64,
+          64
+        ],
+        [
+          256,
+          320,
+          64,
+          64
+        ]
+      ],
+      "contact": {
+        "frame": 2,
+        "part": "head",
+        "offsetM": [
+          0.002,
+          1.481
+        ],
+        "note": "offset from pivot in metres (x forward, y up); gameplay hitbox is authoritative, this is only an authoring reference"
+      }
+    },
+    "receive": {
+      "row": 6,
+      "frames": 5,
+      "loop": false,
+      "durationsMs": [
+        80,
+        80,
+        90,
+        120,
+        120
+      ],
+      "totalMs": 490,
+      "events": {
+        "1": [
+          "anticipationEnded",
+          "contactWindowStarted",
+          "ballContact"
+        ],
+        "2": [
+          "followThroughStarted"
+        ],
+        "3": [
+          "recoveryStarted"
+        ],
+        "0": [
+          "animationStarted"
+        ],
+        "4": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          384,
+          64,
+          64
+        ],
+        [
+          64,
+          384,
+          64,
+          64
+        ],
+        [
+          128,
+          384,
+          64,
+          64
+        ],
+        [
+          192,
+          384,
+          64,
+          64
+        ],
+        [
+          256,
+          384,
+          64,
+          64
+        ]
+      ],
+      "contact": {
+        "frame": 1,
+        "part": "chest",
+        "offsetM": [
+          -0.054,
+          1.032
+        ],
+        "note": "offset from pivot in metres (x forward, y up); gameplay hitbox is authoritative, this is only an authoring reference"
+      }
+    },
+    "ultimate": {
+      "row": 7,
+      "frames": 10,
+      "loop": false,
+      "durationsMs": [
+        120,
+        140,
+        140,
+        220,
+        80,
+        60,
+        120,
+        160,
+        200,
+        250
+      ],
+      "totalMs": 1490,
+      "events": {
+        "4": [
+          "anticipationEnded",
+          "contactWindowStarted"
+        ],
+        "5": [
+          "ballContact"
+        ],
+        "6": [
+          "followThroughStarted"
+        ],
+        "8": [
+          "recoveryStarted"
+        ],
+        "0": [
+          "animationStarted"
+        ],
+        "9": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          448,
+          64,
+          64
+        ],
+        [
+          64,
+          448,
+          64,
+          64
+        ],
+        [
+          128,
+          448,
+          64,
+          64
+        ],
+        [
+          192,
+          448,
+          64,
+          64
+        ],
+        [
+          256,
+          448,
+          64,
+          64
+        ],
+        [
+          320,
+          448,
+          64,
+          64
+        ],
+        [
+          384,
+          448,
+          64,
+          64
+        ],
+        [
+          448,
+          448,
+          64,
+          64
+        ],
+        [
+          512,
+          448,
+          64,
+          64
+        ],
+        [
+          576,
+          448,
+          64,
+          64
+        ]
+      ],
+      "contact": {
+        "frame": 5,
+        "part": "foot",
+        "offsetM": [
+          0.561,
+          1.774
+        ],
+        "note": "offset from pivot in metres (x forward, y up); gameplay hitbox is authoritative, this is only an authoring reference"
+      }
+    },
+    "counter_good": {
+      "row": 8,
+      "frames": 6,
+      "loop": false,
+      "durationsMs": [
+        60,
+        80,
+        60,
+        100,
+        90,
+        100
+      ],
+      "totalMs": 490,
+      "events": {
+        "1": [
+          "anticipationEnded",
+          "contactWindowStarted"
+        ],
+        "2": [
+          "ballContact"
+        ],
+        "3": [
+          "followThroughStarted"
+        ],
+        "4": [
+          "recoveryStarted"
+        ],
+        "0": [
+          "animationStarted"
+        ],
+        "5": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          512,
+          64,
+          64
+        ],
+        [
+          64,
+          512,
+          64,
+          64
+        ],
+        [
+          128,
+          512,
+          64,
+          64
+        ],
+        [
+          192,
+          512,
+          64,
+          64
+        ],
+        [
+          256,
+          512,
+          64,
+          64
+        ],
+        [
+          320,
+          512,
+          64,
+          64
+        ]
+      ],
+      "contact": {
+        "frame": 2,
+        "part": "foot",
+        "offsetM": [
+          0.777,
+          0.486
+        ],
+        "note": "offset from pivot in metres (x forward, y up); gameplay hitbox is authoritative, this is only an authoring reference"
+      }
+    },
+    "counter_perfect": {
+      "row": 9,
+      "frames": 7,
+      "loop": false,
+      "durationsMs": [
+        50,
+        70,
+        50,
+        60,
+        100,
+        110,
+        110
+      ],
+      "totalMs": 550,
+      "events": {
+        "1": [
+          "anticipationEnded",
+          "contactWindowStarted"
+        ],
+        "2": [
+          "ballContact"
+        ],
+        "4": [
+          "followThroughStarted"
+        ],
+        "5": [
+          "recoveryStarted"
+        ],
+        "0": [
+          "animationStarted"
+        ],
+        "6": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          576,
+          64,
+          64
+        ],
+        [
+          64,
+          576,
+          64,
+          64
+        ],
+        [
+          128,
+          576,
+          64,
+          64
+        ],
+        [
+          192,
+          576,
+          64,
+          64
+        ],
+        [
+          256,
+          576,
+          64,
+          64
+        ],
+        [
+          320,
+          576,
+          64,
+          64
+        ],
+        [
+          384,
+          576,
+          64,
+          64
+        ]
+      ],
+      "contact": {
+        "frame": 2,
+        "part": "foot",
+        "offsetM": [
+          0.822,
+          1.016
+        ],
+        "note": "offset from pivot in metres (x forward, y up); gameplay hitbox is authoritative, this is only an authoring reference"
+      }
+    },
+    "stagger": {
+      "row": 10,
+      "frames": 4,
+      "loop": false,
+      "durationsMs": [
+        70,
+        90,
+        100,
+        90
+      ],
+      "totalMs": 350,
+      "events": {
+        "3": [
+          "recoveryStarted",
+          "animationFinished"
+        ],
+        "0": [
+          "animationStarted"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          640,
+          64,
+          64
+        ],
+        [
+          64,
+          640,
+          64,
+          64
+        ],
+        [
+          128,
+          640,
+          64,
+          64
+        ],
+        [
+          192,
+          640,
+          64,
+          64
+        ]
+      ]
+    },
+    "point_won": {
+      "row": 11,
+      "frames": 4,
+      "loop": false,
+      "durationsMs": [
+        100,
+        120,
+        150,
+        130
+      ],
+      "totalMs": 500,
+      "events": {
+        "0": [
+          "animationStarted"
+        ],
+        "3": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          704,
+          64,
+          64
+        ],
+        [
+          64,
+          704,
+          64,
+          64
+        ],
+        [
+          128,
+          704,
+          64,
+          64
+        ],
+        [
+          192,
+          704,
+          64,
+          64
+        ]
+      ]
+    },
+    "point_lost": {
+      "row": 12,
+      "frames": 4,
+      "loop": false,
+      "durationsMs": [
+        120,
+        150,
+        150,
+        100
+      ],
+      "totalMs": 520,
+      "events": {
+        "0": [
+          "animationStarted"
+        ],
+        "3": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          768,
+          64,
+          64
+        ],
+        [
+          64,
+          768,
+          64,
+          64
+        ],
+        [
+          128,
+          768,
+          64,
+          64
+        ],
+        [
+          192,
+          768,
+          64,
+          64
+        ]
+      ]
+    },
+    "win": {
+      "row": 13,
+      "frames": 8,
+      "loop": false,
+      "durationsMs": [
+        120,
+        100,
+        100,
+        100,
+        140,
+        140,
+        300,
+        300
+      ],
+      "totalMs": 1300,
+      "events": {
+        "0": [
+          "animationStarted"
+        ],
+        "7": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          832,
+          64,
+          64
+        ],
+        [
+          64,
+          832,
+          64,
+          64
+        ],
+        [
+          128,
+          832,
+          64,
+          64
+        ],
+        [
+          192,
+          832,
+          64,
+          64
+        ],
+        [
+          256,
+          832,
+          64,
+          64
+        ],
+        [
+          320,
+          832,
+          64,
+          64
+        ],
+        [
+          384,
+          832,
+          64,
+          64
+        ],
+        [
+          448,
+          832,
+          64,
+          64
+        ]
+      ]
+    },
+    "lose": {
+      "row": 14,
+      "frames": 6,
+      "loop": false,
+      "durationsMs": [
+        100,
+        140,
+        200,
+        260,
+        400,
+        400
+      ],
+      "totalMs": 1500,
+      "events": {
+        "0": [
+          "animationStarted"
+        ],
+        "5": [
+          "animationFinished"
+        ]
+      },
+      "rects": [
+        [
+          0,
+          896,
+          64,
+          64
+        ],
+        [
+          64,
+          896,
+          64,
+          64
+        ],
+        [
+          128,
+          896,
+          64,
+          64
+        ],
+        [
+          192,
+          896,
+          64,
+          64
+        ],
+        [
+          256,
+          896,
+          64,
+          64
+        ],
+        [
+          320,
+          896,
+          64,
+          64
+        ]
+      ]
+    }
+  },
+  "portrait": "sreynich_portrait.png"
+}

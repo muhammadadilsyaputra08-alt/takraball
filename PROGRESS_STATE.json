@@ -1,0 +1,35 @@
+{
+  "project": "takraball_app",
+  "stack": "flutter+flame+riverpod+shared_preferences",
+  "verified": false,
+  "note": "Tidak ada Flutter/Dart SDK di sandbox; kode baru belum dikompilasi.",
+  "done": [
+    "sim+AI",
+    "11 karakter",
+    "shop/upgrade",
+    "misi",
+    "weekly event",
+    "mastery",
+    "profil/statistik",
+    "save schema 2",
+    "hand-fault (opsional)",
+    "audio sfx+bgm",
+    "drill training",
+    "cup knockout",
+    "local league",
+    "friendly 2p",
+    "country tournament",
+    "joystick",
+    "vfx low",
+    "telemetri lokal"
+  ],
+  "pending_tasks": [
+    "voice lines",
+    "online/ranked/season/cloud",
+    "rewarded ads",
+    "cup 16 (roster)",
+    "colorway art",
+    "playtest tuning & balancing",
+    "kompilasi+analyze di CI"
+  ]
+}
