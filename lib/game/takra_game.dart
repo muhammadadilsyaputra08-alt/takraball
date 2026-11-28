@@ -101,7 +101,7 @@ class TakraGame extends FlameGame {
 
   final ValueNotifier<UiSnapshot> hud = ValueNotifier<UiSnapshot>(const UiSnapshot());
 
-  bool ready = false;
+  bool gameReady = false;
   double _acc = 0;
   double _clock = 0;
   double _shakeT = 0;
@@ -116,6 +116,8 @@ class TakraGame extends FlameGame {
   final Map<String, ui.Image> _img = {};
   final List<_Vfx> _vfx = [];
   final List<_Trail> _trail = [];
+  final ui.Paint _bgPaint = ui.Paint()..color = const ui.Color(0xFF0B0A18);
+  final ui.Paint _shadowPaint = ui.Paint();
   final ui.Paint _px = ui.Paint()
     ..filterQuality = ui.FilterQuality.none
     ..isAntiAlias = false;
@@ -150,7 +152,7 @@ class TakraGame extends FlameGame {
       _img['vfx_${e.key}'] = await Flame.images.load('takraball/vfx/${e.value.file}');
     }
     _snapshotPrev();
-    ready = true;
+    gameReady = true;
     sim.phase = MatchPhase.ready;
   }
 
@@ -168,7 +170,7 @@ class TakraGame extends FlameGame {
   @override
   void update(double dt) {
     super.update(dt);
-    if (!ready) return;
+    if (!gameReady) return;
     _clock += dt;
     final d = math.min(dt, Tuning.maxFrameDelta);
     if (sim.phase == MatchPhase.paused) {
@@ -301,30 +303,48 @@ class TakraGame extends FlameGame {
     c.drawImageRect(img, src, dst, p ?? _px);
   }
 
+  final Map<String, TextPainter> _tpCache = {};
+
   void _text(ui.Canvas c, String s, double cx, double cy, double size,
       {int color = 0xFFFFFFFF, bool bold = true}) {
-    final tp = TextPainter(
-      text: TextSpan(
-        text: s,
-        style: TextStyle(
-          color: ui.Color(color),
-          fontSize: size,
-          fontWeight: bold ? FontWeight.w900 : FontWeight.w500,
-          fontFamily: 'monospace',
-          shadows: const [Shadow(color: ui.Color(0xFF16122B), offset: ui.Offset(1.5, 1.5))],
+    final key = '$s|$size|$color|$bold';
+    var tp = _tpCache[key];
+    if (tp == null) {
+      if (_tpCache.length > 80) _tpCache.clear();
+      tp = TextPainter(
+        text: TextSpan(
+          text: s,
+          style: TextStyle(
+            color: ui.Color(color),
+            fontSize: size,
+            fontWeight: bold ? FontWeight.w900 : FontWeight.w500,
+            fontFamily: 'monospace',
+            shadows: const [Shadow(color: ui.Color(0xFF16122B), offset: ui.Offset(1.5, 1.5))],
+          ),
         ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
+        textDirection: TextDirection.ltr,
+      )..layout();
+      _tpCache[key] = tp;
+    }
     tp.paint(c, ui.Offset(cx - tp.width / 2, cy - tp.height / 2));
   }
 
   @override
+  void onRemove() {
+    for (final t in _tpCache.values) {
+      t.dispose();
+    }
+    _tpCache.clear();
+    super.onRemove();
+  }
+
+  @override
   void render(ui.Canvas canvas) {
+    super.render(canvas);
     final w = size.x;
     final h = size.y;
-    canvas.drawRect(ui.Rect.fromLTWH(0, 0, w, h), ui.Paint()..color = const ui.Color(0xFF0B0A18));
-    if (!ready) return;
+    canvas.drawRect(ui.Rect.fromLTWH(0, 0, w, h), _bgPaint);
+    if (!gameReady) return;
 
     final s = math.min(w / Tuning.logicalW, h / Tuning.logicalH);
     final ox = (w - Tuning.logicalW * s) / 2;
@@ -385,7 +405,7 @@ class TakraGame extends FlameGame {
       final fx = _lerp(_pfx[i], f.x, a);
       final fy = _lerp(_pfy[i], f.y, a);
       final sc = 1.0 / (1.0 + fy * 0.5);
-      final p = ui.Paint()..color = ui.Color.fromARGB((70 * sc).round(), 10, 8, 30);
+      final p = _shadowPaint..color = ui.Color.fromARGB((70 * sc).round(), 10, 8, 30);
       c.drawOval(
           ui.Rect.fromCenter(
               center: ui.Offset(fx * Tuning.ppm, Tuning.floorLogicalY + 2),

@@ -10,8 +10,10 @@ class Audio {
   static double sfxVolume = 0.8;
   static double musicVolume = 0.5;
   static bool _ready = false;
-  static bool _bgmOn = false;
+  static bool _bgmOn = false; // BGM sedang/akan diputar
+  static int _owner = 0; // token pemilik BGM (hindari stop BGM milik layar baru)
   static final Map<String, int> _last = {};
+  static final Map<String, AudioPool> _pools = {};
 
   static const List<String> _sfx = [
     'contact', 'kick', 'jump', 'landing', 'net', 'point', 'point_lose',
@@ -24,6 +26,14 @@ class Audio {
     if (_ready) return;
     try {
       await FlameAudio.audioCache.loadAll([for (final s in _sfx) 'sfx/$s.wav']);
+      // Pool pemutar SFX: pemutar dipakai ulang (tanpa membuat AudioPlayer baru
+      // tiap bunyi -> bebas lag/leak).
+      for (final n in _sfx) {
+        try {
+          _pools[n] = await FlameAudio.createPool('sfx/$n.wav',
+              minPlayers: 1, maxPlayers: n == 'contact' || n == 'kick' ? 4 : 2);
+        } catch (_) {}
+      }
       await FlameAudio.bgm.initialize();
       _ready = true;
     } catch (_) {
@@ -43,9 +53,14 @@ class Audio {
     }
   }
 
-  static Future<void> _play(String file, double vol) async {
+  static Future<void> _play(String name, double vol) async {
     try {
-      await FlameAudio.play(file, volume: vol);
+      final pool = _pools[name];
+      if (pool != null) {
+        await pool.start(volume: vol);
+      } else {
+        await FlameAudio.play('sfx/$name.wav', volume: vol);
+      }
     } catch (_) {}
   }
 
@@ -55,15 +70,26 @@ class Audio {
     final now = DateTime.now().millisecondsSinceEpoch;
     if (now - (_last[name] ?? 0) < minGapMs) return;
     _last[name] = now;
-    _play('sfx/$name.wav', (sfxVolume * gain).clamp(0.0, 1.0));
+    _play(name, (sfxVolume * gain).clamp(0.0, 1.0));
   }
 
-  static Future<void> startBgm() async {
-    if (!_ready || musicVolume <= 0 || _bgmOn) return;
-    try {
-      await FlameAudio.bgm.play('bgm_match.mp3', volume: musicVolume);
-      _bgmOn = true;
-    } catch (_) {}
+  /// Mulai BGM; kembalikan token pemilik. Hanya pemilik terakhir yang boleh
+  /// menghentikan lewat [stopBgm].
+  static int startBgm() {
+    final id = ++_owner;
+    if (!_ready || musicVolume <= 0) return id;
+    if (_bgmOn) return id; // sudah berjalan / sedang dimulai
+    _bgmOn = true;
+    () async {
+      try {
+        await FlameAudio.bgm.play('bgm_match.mp3', volume: musicVolume);
+        // Layar keluar saat BGM masih dimuat -> hentikan segera.
+        if (!_bgmOn) await FlameAudio.bgm.stop();
+      } catch (_) {
+        _bgmOn = false;
+      }
+    }();
+    return id;
   }
 
   static Future<void> pauseBgm() async {
@@ -80,8 +106,8 @@ class Audio {
     } catch (_) {}
   }
 
-  static Future<void> stopBgm() async {
-    if (!_bgmOn) return;
+  static Future<void> stopBgm([int? token]) async {
+    if (token != null && token != _owner) return; // BGM sudah milik layar lain
     _bgmOn = false;
     try {
       await FlameAudio.bgm.stop();

@@ -40,7 +40,7 @@ class MatchScreen extends ConsumerStatefulWidget {
   ConsumerState<MatchScreen> createState() => _MatchState();
 }
 
-class _MatchState extends ConsumerState<MatchScreen> {
+class _MatchState extends ConsumerState<MatchScreen> with WidgetsBindingObserver {
   TakraGame? game;
   MatchSim? sim;
   final PlayerInput input = PlayerInput();
@@ -57,11 +57,13 @@ class _MatchState extends ConsumerState<MatchScreen> {
   late CharacterDef me;
   late CharacterDef opp;
   Timer? _drillTimer;
+  int _bgmToken = 0;
   bool drillsOpen = true;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _setup();
   }
 
@@ -116,7 +118,7 @@ class _MatchState extends ConsumerState<MatchScreen> {
         sim = s;
         game = g;
       });
-      Audio.startBgm();
+      _bgmToken = Audio.startBgm();
       ref.read(profileProvider.notifier).logEvent('match_started');
       if (a.mode == 'training') {
         _drillTimer = Timer.periodic(
@@ -129,10 +131,25 @@ class _MatchState extends ConsumerState<MatchScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _drillTimer?.cancel();
     sim?.pause();
-    Audio.stopBgm();
+    game?.pauseEngine();
+    Audio.stopBgm(_bgmToken);
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      if (!paused) Audio.resumeBgm();
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      Audio.pauseBgm();
+      if (!paused && !finished && sim != null) _setPause(true);
+    }
   }
 
   MatchRecord _record() {
