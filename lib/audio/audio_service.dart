@@ -139,6 +139,8 @@ class Audio {
         sfx('counter_good');
       case EvKind.counterPerfect:
         sfx('counter_perfect');
+      case EvKind.ultimateArm:
+        if (e.side == 0) sfx('energy_full', minGapMs: 300);
       case EvKind.ultimateStart:
         sfx('ult_start', minGapMs: 300);
       case EvKind.ultimateHit:

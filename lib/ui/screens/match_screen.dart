@@ -399,8 +399,8 @@ class _MatchState extends ConsumerState<MatchScreen> with WidgetsBindingObserver
           child: ValueListenableBuilder<UiSnapshot>(
             valueListenable: g.hud,
             builder: (_, u, __) {
-              final idx = ultDown ? 3 : (u.ultReady ? 2 : (u.ultPct > 0 ? 1 : 0));
-              return _tap(
+              final idx = ultDown || u.ultArmed ? 3 : (u.ultReady ? 2 : (u.ultPct > 0 ? 1 : 0));
+              final btn = _tap(
                 SpriteCell(
                     asset: 'takraball/ui/ui_ult_button.png',
                     cellW: 48,
@@ -411,6 +411,31 @@ class _MatchState extends ConsumerState<MatchScreen> with WidgetsBindingObserver
                 input.pressUlt,
                 (v) => setState(() => ultDown = v),
               );
+              if (!u.ultArmed) return btn;
+              // Mode Ultimate aktif: bingkai emas + label.
+              return Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
+                btn,
+                IgnorePointer(
+                  child: Container(
+                    width: 80 * k,
+                    height: 80 * k,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: const Color(0xFFFFD54A), width: 3),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: -14 * k,
+                  child: IgnorePointer(
+                    child: Text('AKTIF',
+                        style: TextStyle(
+                            color: const Color(0xFFFFD54A),
+                            fontSize: 12 * k,
+                            fontWeight: FontWeight.w900)),
+                  ),
+                ),
+              ]);
             },
           ),
         ),

@@ -18,6 +18,7 @@ enum EvKind {
   point,
   counterGood,
   counterPerfect,
+  ultimateArm,
   ultimateStart,
   ultimateHit,
   ultimateWhiff,
@@ -120,6 +121,7 @@ class Fighter {
   double coyoteT = 0;
   double stunT = 0;
   double receiveT = 0;
+  bool ultArmed = false; // mode Ultimate aktif: sentuhan bola berikutnya = Ultimate
 
   double get facing => side == 0 ? 1.0 : -1.0;
   double get minX => side == 0 ? 0.45 : Tuning.netX + 0.55;
@@ -462,6 +464,16 @@ class MatchSim {
 
     final canAct = isPlaying && f.stunT <= 0;
 
+    // Ultimate = mode "armed": tekan sekali saat energi penuh; Ultimate otomatis
+    // keluar pada sentuhan bola berikutnya selama bola belum menyentuh lantai.
+    if (canAct && phase == MatchPhase.rally && it.ult) {
+      src.consume('ult');
+      if (!f.ultArmed && f.ultimateReady) {
+        f.ultArmed = true;
+        events.add(SimEvent(EvKind.ultimateArm, f.side, f.x, f.y));
+      }
+    }
+
     // Mulai aksi baru.
     if (canAct && f.action == ActionKind.none) {
       if (it.counter && _counterReady(f)) {
@@ -472,15 +484,6 @@ class MatchSim {
         f.actionDone = false;
         f.counterPressAt = time;
         f.counterArmUntil = time + Tuning.counterWindow;
-      } else if (it.ult && f.ultimateReady && phase == MatchPhase.rally) {
-        src.consume('ult');
-        f.energy = 0;
-        f.action = ActionKind.ultimate;
-        f.actionAnim = 'ultimate';
-        f.actionT = 0;
-        f.actionDone = false;
-        f.ms.ultimates++;
-        events.add(SimEvent(EvKind.ultimateStart, f.side, f.x, f.y));
       } else if (it.kick) {
         if (phase == MatchPhase.serve) {
           if (f.side == server && !serveStarted) {
@@ -776,7 +779,7 @@ class MatchSim {
 
       // Hand fault: lengan kena bola lebih dulu daripada sensor tubuh yang sah,
       // saat pemain tidak sedang melakukan aksi (kick/ult/counter).
-      if (cfg.handFault && f.action == ActionKind.none) {
+      if (cfg.handFault && f.action == ActionKind.none && !f.ultArmed) {
         for (final a in _armSensors) {
           final reach = a[2] + Tuning.ballR;
           final d = _dist(f.x + f.facing * a[0], f.y + a[1]);
@@ -784,6 +787,17 @@ class MatchSim {
             return _Contact(4, 2, d, reach);
           }
         }
+      }
+    }
+    // Ultimate armed: kontak apa pun (badan/tendangan) diubah jadi Ultimate,
+    // dengan jangkauan tambahan agar mudah kena.
+    if (f.ultArmed && phase == MatchPhase.rally && f.ultimateReady) {
+      if (best == null) {
+        final d = _dist(f.chestX, f.chestY);
+        const r = 1.0 + Tuning.ballR;
+        if (d <= r) best = _Contact(3, 2, d, r);
+      } else if (best.type == 0 || best.type == 1) {
+        best = _Contact(3, best.priority, best.dist, best.reach);
       }
     }
     return best;
@@ -821,6 +835,16 @@ class MatchSim {
       events.add(SimEvent(EvKind.fault, side, bx, by, 'touch'));
       _awardPoint(1 - side, 'touches');
       return;
+    }
+    if (c.type == 3 && f.ultArmed) {
+      f.ultArmed = false;
+      f.energy = 0;
+      f.ms.ultimates++;
+      f.action = ActionKind.ultimate;
+      f.actionAnim = 'ultimate';
+      f.actionT = f.atlas.clip('ultimate').contactAt;
+      f.actionDone = true;
+      events.add(SimEvent(EvKind.ultimateStart, f.side, f.x, f.y));
     }
     final incoming = ballSpeed;
     final wasAttack = attackSide == side;
@@ -1044,6 +1068,9 @@ class MatchSim {
 
   void _awardPoint(int scorer, String reason) {
     if (phase != MatchPhase.rally && phase != MatchPhase.serve) return;
+    for (final x in fighters) {
+      x.ultArmed = false;
+    }
     scores[scorer]++;
     lastScorer = scorer;
     lastPointReason = reason;

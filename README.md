@@ -39,3 +39,13 @@ flutter pub get && flutter run
   save schema 2 (migrasi dari v1), anti clock-abuse (`lastSeenMs`). Belum dikompilasi/dijalankan —
   verifikasi lewat CI (`flutter analyze` + `flutter test`).
 - Angka ekonomi/AI/fisika = baseline, perlu playtest (PRD §27.3).
+
+## Perubahan v8
+- Ultimate = mode **armed**: tekan ULT saat energi penuh → mode aktif (aura + tombol berbingkai emas). Sentuhan bola
+  berikutnya (badan/tendangan, jangkauan ekstra) otomatis jadi Ultimate selama bola belum menyentuh lantai. Energi baru
+  terpakai saat Ultimate keluar; mode dibatalkan (energi tetap) bila poin berakhir.
+- Kamera zoom-out (`Tuning.viewX/viewY/viewW/viewH`): area mati kiri/kanan + ruang udara terlihat; penanda bola muncul
+  di tepi atas saat bola melambung keluar layar. HUD menempel di atas layar.
+- Aset arena lebar: `python tools/gen_court_wide.py` menghasilkan `back_wide`, `crowd_wide_f0/1`, `floor_wide`
+  (600x270 art px; langit+awan/bintang, mirror stands, lantai run-off, bangku & cooler). Sisa layar (rasio berbeda)
+  diisi mirror latar, tanpa letterbox kosong.

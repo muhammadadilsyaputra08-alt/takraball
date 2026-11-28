@@ -20,12 +20,14 @@ class UiSnapshot {
     this.counterPrompt = false,
     this.phase = MatchPhase.initializing,
     this.canServe = false,
+    this.ultArmed = false,
   });
   final bool ultReady;
   final int ultPct; // 0..10
   final bool counterPrompt;
   final MatchPhase phase;
   final bool canServe;
+  final bool ultArmed;
 
   @override
   bool operator ==(Object other) =>
@@ -34,10 +36,11 @@ class UiSnapshot {
       other.ultPct == ultPct &&
       other.counterPrompt == counterPrompt &&
       other.phase == phase &&
-      other.canServe == canServe;
+      other.canServe == canServe &&
+      other.ultArmed == ultArmed;
 
   @override
-  int get hashCode => Object.hash(ultReady, ultPct, counterPrompt, phase, canServe);
+  int get hashCode => Object.hash(ultReady, ultPct, counterPrompt, phase, canServe, ultArmed);
 }
 
 class _VfxDef {
@@ -130,10 +133,10 @@ class TakraGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     final names = <String, String>{
-      'back': 'takraball/court/$stadium/back.png',
-      'crowd0': 'takraball/court/$stadium/crowd_f0.png',
-      'crowd1': 'takraball/court/$stadium/crowd_f1.png',
-      'floor': 'takraball/court/$stadium/floor.png',
+      'back': 'takraball/court/$stadium/back_wide.png',
+      'crowd0': 'takraball/court/$stadium/crowd_wide_f0.png',
+      'crowd1': 'takraball/court/$stadium/crowd_wide_f1.png',
+      'floor': 'takraball/court/$stadium/floor_wide.png',
       'net': 'takraball/court/net_sway_4f.png',
       'ball': 'takraball/ball/ball_spin_8f.png',
       'shadow': 'takraball/ball/ball_shadows_3.png',
@@ -226,6 +229,7 @@ class TakraGame extends FlameGame {
       counterPrompt: sim.counterRingFrame >= 0,
       phase: sim.phase,
       canServe: sim.phase == MatchPhase.serve && sim.server == 0,
+      ultArmed: p.ultArmed,
     );
     if (hud.value != snap) hud.value = snap;
   }
@@ -279,6 +283,12 @@ class TakraGame extends FlameGame {
           break;
         case EvKind.energyFull:
           _addVfx('energy_full', e.x, e.y + 2.9);
+          break;
+        case EvKind.ultimateArm:
+          if (e.side == 0) {
+            _banner = 'ULTIMATE AKTIF!';
+            _bannerT = 0.9;
+          }
           break;
         case EvKind.suddenDeath:
           _banner = 'SUDDEN DEATH';
@@ -346,41 +356,96 @@ class TakraGame extends FlameGame {
     canvas.drawRect(ui.Rect.fromLTWH(0, 0, w, h), _bgPaint);
     if (!gameReady) return;
 
-    final s = math.min(w / Tuning.logicalW, h / Tuning.logicalH);
-    final ox = (w - Tuning.logicalW * s) / 2;
-    final oy = (h - Tuning.logicalH * s) / 2;
+    final s = math.min(w / Tuning.viewW, h / Tuning.viewH);
+    final ox = (w - Tuning.viewW * s) / 2;
+    final oy = (h - Tuning.viewH * s) / 2;
+    _drawFill(canvas, w, h, s, ox, oy);
     canvas.save();
     canvas.translate(ox, oy);
     canvas.scale(s, s);
-    canvas.clipRect(const ui.Rect.fromLTWH(0, 0, Tuning.logicalW, Tuning.logicalH));
+    canvas.clipRect(const ui.Rect.fromLTWH(0, 0, Tuning.viewW, Tuning.viewH));
+    _drawBg(canvas);
+
+    // Koordinat dunia (court = 0..900) -> geser ke kamera zoom-out.
+    canvas.save();
+    canvas.translate(-Tuning.viewX, -Tuning.viewY);
     if (_shakeT > 0) {
       final k = _shakeT / 0.22;
       canvas.translate(math.sin(_clock * 90) * _shakeAmp * k, math.cos(_clock * 77) * _shakeAmp * k);
     }
-
     final a = (_acc / Tuning.dt).clamp(0.0, 1.0);
-    _drawCourt(canvas);
     _drawShadows(canvas, a);
     _drawNetFront(canvas);
     for (var i = 0; i < 2; i++) {
       _drawFighter(canvas, i, a);
     }
     _drawBall(canvas, a);
+    _drawBallOffscreen(canvas, a);
     _drawVfx(canvas);
+    _drawPrompts(canvas);
+    canvas.restore();
     _drawHud(canvas);
     canvas.restore();
   }
 
-  void _drawCourt(ui.Canvas c) {
-    const dst = ui.Rect.fromLTWH(0, 0, 900, 400);
-    for (final k in ['back']) {
-      final im = _img[k]!;
-      _blit(c, im, ui.Rect.fromLTWH(0, 0, im.width.toDouble(), im.height.toDouble()), dst);
+  /// Isi area di luar kamera (layar lebih lebar/tinggi dari rasio 1200:540)
+  /// dengan mirror latar / baris tepi, sehingga tidak ada area kosong.
+  void _drawFill(ui.Canvas c, double w, double h, double s, double ox, double oy) {
+    if (ox > 0.5) {
+      for (final side in const [-1, 1]) {
+        c.save();
+        c.clipRect(side < 0
+            ? ui.Rect.fromLTWH(0, 0, ox, h)
+            : ui.Rect.fromLTWH(w - ox, 0, ox, h));
+        c.translate(side < 0 ? ox : ox + Tuning.viewW * s, oy);
+        c.scale(-s, s);
+        _drawBg(c);
+        c.restore();
+      }
     }
+    if (oy > 0.5) {
+      final bk = _img['back']!;
+      final fl = _img['floor']!;
+      c.drawImageRect(
+          bk,
+          ui.Rect.fromLTWH(0, 0, bk.width.toDouble(), 1),
+          ui.Rect.fromLTWH(0, 0, w, oy + 1),
+          _px);
+      c.drawImageRect(
+          fl,
+          ui.Rect.fromLTWH(0, fl.height - 1.0, fl.width.toDouble(), 1),
+          ui.Rect.fromLTWH(0, h - oy - 1, w, oy + 1),
+          _px);
+    }
+  }
+
+  /// Latar lebar (koordinat lokal kamera 0..viewW x 0..viewH).
+  void _drawBg(ui.Canvas c) {
+    const dst = ui.Rect.fromLTWH(0, 0, Tuning.viewW, Tuning.viewH);
+    final back = _img['back']!;
+    _blit(c, back, ui.Rect.fromLTWH(0, 0, back.width.toDouble(), back.height.toDouble()), dst);
     final crowd = _img[((_clock / 0.5).floor() % 2 == 0) ? 'crowd0' : 'crowd1']!;
     _blit(c, crowd, ui.Rect.fromLTWH(0, 0, crowd.width.toDouble(), crowd.height.toDouble()), dst);
     final fl = _img['floor']!;
     _blit(c, fl, ui.Rect.fromLTWH(0, 0, fl.width.toDouble(), fl.height.toDouble()), dst);
+  }
+
+  /// Penanda bola saat melambung di atas batas kamera.
+  void _drawBallOffscreen(ui.Canvas c, double a) {
+    final by = Tuning.floorLogicalY - _lerp(_pby, sim.by, a) * Tuning.ppm;
+    if (by > Tuning.viewY + 6) return;
+    final bx = (_lerp(_pbx, sim.bx, a) * Tuning.ppm)
+        .clamp(Tuning.viewX + 14.0, Tuning.viewX + Tuning.viewW - 14.0);
+    final y = Tuning.viewY + 10;
+    final im = _img['ball']!;
+    _blit(c, im, const ui.Rect.fromLTWH(0, 0, 10, 10),
+        ui.Rect.fromCenter(center: ui.Offset(bx, y + 8), width: 16, height: 16));
+    final path = ui.Path()
+      ..moveTo(bx - 6, y + 20)
+      ..lineTo(bx + 6, y + 20)
+      ..lineTo(bx, y + 28)
+      ..close();
+    c.drawPath(path, _shadowPaint..color = const ui.Color(0xCCFFD54A));
   }
 
   void _drawNetFront(ui.Canvas c) {
@@ -425,8 +490,9 @@ class TakraGame extends FlameGame {
     final fy = Tuning.floorLogicalY - _lerp(_pfy[i], f.y, a) * Tuning.ppm;
 
     // Aura telegraph Ultimate (PRD §9.8).
-    if (f.action == ActionKind.ultimate &&
-        f.actionT < spr.data.clip('ultimate').contactAt + 0.25) {
+    if (f.ultArmed ||
+        (f.action == ActionKind.ultimate &&
+            f.actionT < spr.data.clip('ultimate').contactAt + 0.25)) {
       final def = _vfxDefs['ultimate_telegraph']!;
       final fi = (_clock * 1000 / def.stepMs).floor() % def.frames;
       final paint = ui.Paint()
@@ -487,7 +553,7 @@ class TakraGame extends FlameGame {
           ui.Rect.fromCenter(center: ui.Offset(cx, cy), width: 96, height: 96));
     }
     // Indikator energy penuh pemain.
-    if (sim.left.ultimateReady && sim.phase != MatchPhase.finished) {
+    if (sim.left.ultimateReady && !sim.left.ultArmed && sim.phase != MatchPhase.finished) {
       final def = _vfxDefs['energy_full']!;
       final fi = (_clock * 1000 / def.stepMs).floor() % def.frames;
       final p = sim.left;
@@ -503,6 +569,9 @@ class TakraGame extends FlameGame {
   }
 
   void _drawHud(ui.Canvas c) {
+    // HUD menempel di atas layar; x disejajarkan dengan court (offset kamera).
+    c.save();
+    c.translate(-Tuning.viewX, 0);
     // Plat skor kiri/kanan + timer.
     final plate = _img['plate']!;
     const ps = ui.Rect.fromLTWH(0, 0, 96, 24);
@@ -554,6 +623,11 @@ class TakraGame extends FlameGame {
       }
     }
 
+    c.restore();
+  }
+
+  /// Prompt dalam dunia (panah serve, SIAP!, banner).
+  void _drawPrompts(ui.Canvas c) {
     // Indikator serve.
     if (sim.phase == MatchPhase.serve) {
       final s = sim.fighters[sim.server];

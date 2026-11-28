@@ -9,6 +9,13 @@ class Tuning {
   static const double logicalH = 400.0;
   static const double floorLogicalY = 344.0;
 
+  // Kamera zoom-out: area terlihat dalam koordinat dunia (court = 0..900).
+  // Menampilkan area mati kiri/kanan 150 px dan ruang udara 140 px di atas.
+  static const double viewX = -150.0;
+  static const double viewY = -140.0;
+  static const double viewW = 1200.0;
+  static const double viewH = 540.0;
+
   // Lapangan (meter).
   static const double courtW = 18.0;
   static const double netX = 9.0;
